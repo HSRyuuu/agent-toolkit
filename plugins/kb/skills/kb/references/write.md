@@ -9,6 +9,7 @@
 - Optional Obsidian Skill Use
 - Input Handling
 - Ownership and Evidence
+- Fact Check Gate
 - Ambiguity Gate
 - Multi-document Write
 - Security Gate
@@ -37,8 +38,8 @@ Most writes are small. Do not run the full ritual for a one-line note.
 - **Fast path** (default): the input is a single topic, contains no
   security-sensitive candidate, and has an obvious owning document (or clearly
   needs one new document). Steps: resolve root → metadata query → read the target
-  document → one security scan → write → run the completion checks. Skip the
-  routing table and washing prompt; apply their spirit inline.
+  document → fact check gate → one security scan → write → run the completion
+  checks. Skip the routing table and washing prompt; apply their spirit inline.
 - **Full path**: use the sections below (Ambiguity Gate, Multi-document Write,
   Security Gate, Document Washing) when the input spans multiple topics, trips a
   security candidate, needs large restructuring, or conflicts with existing facts.
@@ -116,6 +117,26 @@ Assign optional `status` per conventions/local rules. An unresolved contradictio
 can be preserved as a labeled draft with both safe sources; do not silently
 replace the maintained answer. An ownerless safe note goes to `_inbox/` with a
 short body note explaining what needs confirmation before promotion.
+
+## Fact Check Gate
+
+Applies to both the fast and full path. Before adding or changing a claim about
+code behavior, a condition or rule, or a measured number, confirm it at its
+source. A user's or agent's statement and the existing KB text are not proof.
+
+1. List the claims the edit adds, changes, or keeps in the rewritten passage.
+2. Read the source yourself: follow code from entry point to the final query or
+   action, and re-run or trace the query behind a number. Check that column and
+   field names match the real schema, not only the code's property names.
+3. If local guidance or the user's instructions name a verification skill, use it
+   for this step.
+4. Write only what was confirmed. Correct a wrong neighboring claim that the check
+   exposed in the same passage. Keep an unconfirmed claim out, or label it with
+   the uncertainty markers from conventions when the user wants it recorded.
+5. Report what was confirmed, what changed, and what could not be checked.
+
+Skip this gate for typo, link, formatting, index, and move-only edits, and for
+personal notes or decisions whose only source is the user.
 
 ## Ambiguity Gate
 
