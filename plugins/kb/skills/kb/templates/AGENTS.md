@@ -1,68 +1,26 @@
-# Knowledge Base Agent Guide
+# <KB 이름>
 
-This repository is a Markdown knowledge base. Maintained documents are the source of truth.
+<무엇을 모으는 KB 인지 한 문장>. 찾기, 적기, 검사는 모두 `kb` 스킬로 한다.
+문서의 역할과 형식은 스킬의 `references/structure.md` 를 따른다. 이 파일은 이 KB 에만 있는 규칙이다. 둘이 다르면 이 파일이 우선한다.
 
-This file is the local KB rulebook. Where it conflicts with generic KB skill
-conventions, this file wins. Keep intentional differences explicit.
+## 자리
 
-## Read First
+| 경로 | 두는 것 |
+| --- | --- |
+| `topics/<주제>/` | 한 업무나 시스템의 뜻, 기준, 흐름, 방법 |
+| `reference/` | 여러 주제에 걸친 용어, 표준, 데이터 구조 |
+| `work/` | 사람이 하는 절차 |
+| `_inbox/` | 주인 문서나 근거가 아직 없는 초안 |
+| `_archived/` | 물러난 결정과 조사 기록 |
 
-- Start with metadata search, then use `--content` for identifiers or missing evidence.
-  Read `index.md` only for a repository-wide overview.
-- Shared search excludes private/gitignored notes. Use `--scope all` for labeled
-  draft/historical context when active knowledge is insufficient.
-- Use Git history in git-backed KBs. Use `log.jsonl` only when this KB is not git-backed or intentionally maintains both.
-- Resolve this root only through its registration in `~/.config/kb/kb-config.json`; KB skills must not use an unregistered absolute path.
-- If an agent is working from a nested or different directory, it should still resolve this KB root and read this file before changing or answering from the KB.
-- Route KB work through the `kb` skill's matching mode:
-  - manage for setup, conventions, migration, and root management.
-  - write for creating, appending, merging, updating, or reorganizing knowledge.
-  - search for read-only search and Q&A.
-  - lint for health checks and drift detection.
+## 언제 묻나
 
-## Core Rules
+| 바꾸는 것 | 규칙 |
+| --- | --- |
+| 원본에서 확인한 틀린 사실, 있는 문서에 확인한 사실 더하기 | 바로 하고 알린다 |
+| 새 문서, 이동, 보관, 정책과 결정 | 먼저 한 줄로 묻는다 |
+| 삭제, `read_only`·`append_only` 문서 | 반드시 묻는다 |
 
-- Do not mix confirmed facts with guesses. Mark uncertainty explicitly.
-- Do not record secrets, credentials, tokens, passwords, private keys, personal data, or sensitive operational details.
-- Read existing context before changing a document.
-- Preserve meaning while improving structure and readability.
-- Avoid duplicate ownership. Choose one source-of-truth document and link or reference it from related documents.
-- Treat top-level folder purposes as the human-owned taxonomy. Agents choose
-  subfolders, filenames, metadata, and existing document owners from that taxonomy.
-- If routing is genuinely ambiguous and `_inbox/` exists, store the note there
-  instead of asking. Ask only for source-of-truth conflicts, protected edits,
-  security-sensitive values, or broad destructive restructuring.
-- Prefer exact dates over relative dates when timing matters.
-- Respect `agent_edit_mode` in Markdown frontmatter:
-  - `read_only`: agents must not edit the file.
-  - `append_only`: agents may add new content anywhere, including `>` blockquotes or notes, but must preserve existing text exactly.
-  - `editable`: agents may edit text, structure, frontmatter, and remove content when appropriate.
-- In git repositories, use the `kb` skill's manage mode and run the bundled edit-mode guard before completing Markdown changes. Use the isolated Python interpreter selected during KB prerequisite setup (default: `~/.venvs/agent-toolkit-kb/bin/python`).
-- If the guard reports a protected-file violation, ask whether the change was intentionally made by a human before proceeding.
+## 보안
 
-## Document Structure
-
-- New knowledge documents should use YAML frontmatter unless local rules say otherwise.
-- Keep `title`, `summary`, `tags`, `aliases`, `created`, and `updated` useful for search and maintenance.
-- Optional `status`: maintained, draft, historical; absent means unspecified.
-  Document status never proves claim-level currency. Preserve evidence dates and
-  scope in the body; pure moves do not refresh `updated`.
-- Omit `agent_edit_mode` for normal editable documents; record only protected exceptions.
-- Keep root agent entrypoints such as this file free of KB document frontmatter.
-- Exclude hidden files and directories from KB document discovery, indexing, search, and lint. Read hidden agent guidance separately when instructed.
-- Use ordinary Markdown links for external URLs.
-- Add internal links only when they are clearly useful.
-
-## File Naming
-
-- Use the most natural language for the document topic.
-- For English filenames, use lowercase kebab-case.
-- For non-English filenames, use the local repository convention consistently.
-- Keep filenames stable once other documents link to them.
-
-## Write Completion
-
-Regenerate/check index, run the scoped edit guard and lint, and search for the
-answer with a user phrase plus an alternate phrase/identifier. Run full lint
-and inspect incoming links after moves/deletions. Review inbox holds and related
-summary/detail conflicts periodically; do not auto-delete older candidates.
+비밀번호, 토큰, 키, 고객 개인정보는 적지 않는다. `[REDACTED]` 로 모두 바꾼다.

@@ -30,7 +30,7 @@ marketplace 이름은 `hsryuuu`이고, **플러그인 단위로 골라 설치한
 
 어떤 스킬을 쓸지는 [HELP.md](HELP.md), 전체 목록과 트리거는 [docs/catalog.md](docs/catalog.md)를 본다.
 
-KB 스킬의 최초 설정과 선택적 Obsidian 연동은
+KB 스킬의 최초 설정과 명령은
 [`plugins/kb/skills/kb/README.md`](plugins/kb/skills/kb/README.md)를 본다.
 
 ## 갱신
